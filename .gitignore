@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# OS / Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local kubeconfigs / tokens / secrets (never commit!)
+*.kubeconfig
+kubeconfig*
+*.token
+.env

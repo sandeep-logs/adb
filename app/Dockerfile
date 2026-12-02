@@ -1,0 +1,33 @@
+# syntax=docker/dockerfile:1
+
+# Stage 1: Verify application code before packaging into runtime image.
+FROM python:3.12-slim-bookworm AS builder
+
+WORKDIR /build
+COPY app/app.py app/test_app.py ./
+RUN python -m unittest discover -s . -v
+
+# Stage 2: Minimal, least-privilege runtime image.
+FROM python:3.12-slim-bookworm AS runtime
+
+# Prevent .pyc writes (required for readOnlyRootFilesystem: true in Kubernetes)
+# and ensure stdout/stderr logs flush immediately.
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PORT=8080
+
+# Create a dedicated non-root user and group with high UID/GID (>10000)
+# to avoid collisions with host system users.
+RUN groupadd --gid 10001 appgroup \
+    && useradd --uid 10001 --gid 10001 --shell /sbin/nologin --no-create-home appuser
+
+WORKDIR /app
+COPY --from=builder --chown=10001:10001 /build/app.py /app/app.py
+
+USER 10001:10001
+EXPOSE 8080
+
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2)"]
+
+ENTRYPOINT ["python", "/app/app.py"]

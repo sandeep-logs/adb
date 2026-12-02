@@ -1,0 +1,12 @@
+.git
+.github
+k8s
+scripts
+docs
+README.md
+.gitignore
+__pycache__
+*.pyc
+.venv
+*.md
+test_*.py
