@@ -76,7 +76,11 @@ kubectl port-forward -n kube-system svc/headlamp 8081:80 --address 0.0.0.0
 
 Open `http://<VM-IP>:8081` (or `http://127.0.0.1:8081`), paste the short-lived viewer token printed by `install-headlamp.sh`, and inspect `kube-system` pods (`kube-apiserver-*`, `kube-controller-manager-*`) and their live logs directly in the GUI.
 
-> **Control-Plane Logs Screenshot:** See [`docs/screenshots/`](docs/screenshots/).
+> **Control-Plane Logs & Cluster Screenshots:**
+>
+> ![Headlamp Cluster Pods](docs/screenshots/headlamp-pods.png)
+>
+> ![Headlamp Control-Plane Logs](docs/screenshots/headlamp-control-plane-logs.png)
 
 ### 4. Deploy the Hardened Python "Hello World" Application
 

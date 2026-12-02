@@ -30,7 +30,7 @@ sysctl --system
 
 echo "[3/5] Installing containerd..."
 apt-get update
-apt-get install -y apt-transport-https ca-certificates curl gpg containerd
+apt-get install -y apt-transport-https ca-certificates curl gpg containerd conntrack
 
 mkdir -p /etc/containerd
 containerd config default >/etc/containerd/config.toml
@@ -52,5 +52,12 @@ apt-get update
 apt-get install -y kubelet kubeadm kubectl
 apt-mark hold kubelet kubeadm kubectl
 systemctl enable kubelet
+
+if command -v ufw >/dev/null 2>&1 && ufw status | grep -q "Status: active"; then
+  echo "UFW is active: allowing pod CIDR (10.244.0.0/16) and Kubernetes API (6443/tcp)..."
+  ufw allow from 10.244.0.0/16
+  ufw route allow from 10.244.0.0/16
+  ufw route allow to 10.244.0.0/16
+fi
 
 echo "Node bootstrap complete. Next: run scripts/02-init-cluster.sh"

@@ -10,7 +10,7 @@ echo "[2/4] Applying least-privilege read-only RBAC for Headlamp..."
 kubectl apply -f "${SCRIPT_DIR}/headlamp-rbac.yaml"
 
 echo "[3/4] Waiting for Headlamp deployment to become ready..."
-kubectl rollout status deployment/headlamp -n kube-system --timeout=180s
+kubectl rollout status deployment/headlamp -n kube-system --timeout=300s
 
 echo "[4/4] Generating short-lived (2h) viewer token..."
 TOKEN="$(kubectl create token headlamp-viewer -n kube-system --duration=2h)"

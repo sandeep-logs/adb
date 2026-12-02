@@ -24,7 +24,7 @@ echo "[4/4] Installing Flannel CNI..."
 kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml
 
 echo "Waiting for node to report Ready..."
-kubectl wait --for=condition=Ready node --all --timeout=180s
+kubectl wait --for=condition=Ready node --all --timeout=300s
 
 echo ""
 echo "Cluster is Ready! Control-plane pods in kube-system:"
