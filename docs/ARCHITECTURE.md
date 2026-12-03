@@ -18,4 +18,4 @@ This document captures the **"why"** behind each technical choice in this reposi
 - **Non-root UID `10001`:** High UID avoids collisions with host system users; paired with `runAsNonRoot: true` and `allowPrivilegeEscalation: false`.
 - **`readOnlyRootFilesystem: true` + `PYTHONDONTWRITEBYTECODE=1`:** With a read-only root filesystem, Python cannot write `__pycache__/*.pyc` files; disabling bytecode generation keeps startup clean without needing an `emptyDir` mount.
 - **`automountServiceAccountToken: false`:** The app does not call the Kubernetes API, so mounting a ServiceAccount JWT would only increase blast radius if the container were compromised.
-- **`NetworkPolicy`:** Restricts ingress to TCP `8080` and sets `egress: []` because the service makes no outbound calls.
+- **`NetworkPolicy`:** Restricts ingress to TCP `8080` and sets `egress: []` because the service makes no outbound calls. Note: Flannel is a pure L3 overlay CNI and does not enforce `NetworkPolicy` at runtime—the manifest provides defense-in-depth rules enforced when deployed with a policy-aware CNI (e.g., Calico or Cilium).

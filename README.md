@@ -15,7 +15,7 @@ Single-node Linux Kubernetes cluster (`kubeadm`), least-privilege Kubernetes GUI
 │   └── test_app.py            # Unit tests
 ├── docs/
 │   ├── ARCHITECTURE.md        # Design & security decisions ("the why")
-│   └── screenshots/           # Control-plane pod logs screenshot from Headlamp GUI
+│   └── screenshots/                # Headlamp cluster, control-plane logs & RBAC screenshots
 ├── k8s/
 │   ├── app/                   # Namespace (PSS restricted), SA, Deployment, Service, NetworkPolicy
 │   └── gui/                   # Headlamp read-only RBAC + installer script
@@ -30,7 +30,7 @@ Single-node Linux Kubernetes cluster (`kubeadm`), least-privilege Kubernetes GUI
 
 ## Prerequisites (Local Workstation)
 
-- **OS:** Ubuntu 22.04 LTS or 24.04 LTS (tested on a VirtualBox VM: 2+ vCPUs, 4+ GB RAM, 20+ GB disk)
+- **OS:** Ubuntu 22.04 / 24.04 / 26.04 LTS (tested on a VirtualBox VM: 2+ vCPUs, 4+ GB RAM, 20+ GB disk)
 - **Network:** Internet access for `apt`, Flannel CNI, Headlamp manifest, and `ghcr.io` image pull
 
 ---
@@ -88,8 +88,6 @@ Open `http://<VM-IP>:8081`, paste the short-lived viewer token printed by `insta
 > ![Headlamp DaemonSets](docs/screenshots/headlamp-daemonsets.png)
 >
 > ![Headlamp Read-Only RBAC (ConfigMap Edit Forbidden)](docs/screenshots/headlamp-rbac-readonly-configmap.png)
->
-> ![Headlamp Least-Privilege RBAC (Secrets Denied)](docs/screenshots/headlamp-rbac-secrets-denied.png)
 
 ### 4. Deploy the Hardened Python "Hello World" Application
 
@@ -100,7 +98,10 @@ Open `http://<VM-IP>:8081`, paste the short-lived viewer token printed by `insta
 Test the live endpoints:
 
 ```bash
+# Terminal 1:
 kubectl port-forward -n hello-app svc/adb-hello 8080:80
+
+# Terminal 2:
 curl -s http://127.0.0.1:8080/healthz
 curl -s http://127.0.0.1:8080/
 ```

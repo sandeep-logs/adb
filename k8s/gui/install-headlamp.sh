@@ -4,7 +4,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo "[1/4] Deploying Headlamp Kubernetes GUI into kube-system..."
-kubectl apply -f https://raw.githubusercontent.com/headlamp-k8s/headlamp/main/kubernetes-headlamp.yaml
+kubectl apply -f https://raw.githubusercontent.com/headlamp-k8s/headlamp/bf0f4609c26a5823d1327aef0168c5b01c88555c/kubernetes-headlamp.yaml
 
 echo "[2/4] Applying least-privilege read-only RBAC for Headlamp..."
 kubectl apply -f "${SCRIPT_DIR}/headlamp-rbac.yaml"

@@ -1,4 +1,4 @@
-"""Minimal HTTP service which Uses Python's standard library so the runtime container needs zero third-party
+"""Minimal HTTP service using Python's standard library so the runtime container needs zero third-party
 packages, keeping the attack surface and CVE footprint minimal.
 """
 
