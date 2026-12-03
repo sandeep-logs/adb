@@ -1,4 +1,4 @@
-# ADB Safegate — Junior DevOps Technical Assignment
+# ADB Safegate — DevOps Technical Assignment
 
 Single-node Linux Kubernetes cluster (`kubeadm`), least-privilege Kubernetes GUI (**Headlamp**), security-hardened Python container, and automated CI/CD pipeline (GitHub Actions + Trivy + GHCR).
 
@@ -40,6 +40,7 @@ Single-node Linux Kubernetes cluster (`kubeadm`), least-privilege Kubernetes GUI
 ### 1. Clone the Repository on the Linux Node
 
 ```bash
+sudo apt-get update && sudo apt-get install -y git
 git clone https://github.com/sandeep-logs/adb.git
 cd adb
 chmod +x scripts/*.sh k8s/gui/install-headlamp.sh

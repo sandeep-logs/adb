@@ -1,14 +1,14 @@
 # syntax=docker/dockerfile:1
 
 # Stage 1: Verify application code before packaging into runtime image.
-FROM python:3.12-slim-bookworm AS builder
+FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 AS builder
 
 WORKDIR /build
 COPY app/app.py app/test_app.py ./
 RUN python -m unittest discover -s . -v
 
 # Stage 2: Minimal, least-privilege runtime image.
-FROM python:3.12-slim-bookworm AS runtime
+FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 AS runtime
 
 # Prevent .pyc writes (required for readOnlyRootFilesystem: true in Kubernetes)
 # and ensure stdout/stderr logs flush immediately.

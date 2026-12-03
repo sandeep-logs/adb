@@ -55,6 +55,7 @@ systemctl enable kubelet
 
 if command -v ufw >/dev/null 2>&1 && ufw status | grep -q "Status: active"; then
   echo "UFW is active: allowing pod CIDR (10.244.0.0/16) and Kubernetes API (6443/tcp)..."
+  ufw allow 6443/tcp
   ufw allow from 10.244.0.0/16
   ufw route allow from 10.244.0.0/16
   ufw route allow to 10.244.0.0/16
