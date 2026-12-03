@@ -16,9 +16,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PORT=8080
 
-# Create a dedicated non-root user and group with high UID/GID (>10000)
-# to avoid collisions with host system users.
-RUN groupadd --gid 10001 appgroup \
+# Apply Debian security updates (patched libpam, libzstd1, zlib1g) and create
+# a dedicated non-root user and group with high UID/GID (>10000).
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid 10001 appgroup \
     && useradd --uid 10001 --gid 10001 --shell /sbin/nologin --no-create-home appuser
 
 WORKDIR /app
