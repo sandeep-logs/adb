@@ -75,7 +75,7 @@ In a separate terminal, forward the Headlamp service port:
 kubectl port-forward -n kube-system svc/headlamp 8081:80 --address 0.0.0.0
 ```
 
-Open `http://<VM-IP>:8081` (or `http://127.0.0.1:8081`), paste the short-lived viewer token printed by `install-headlamp.sh`, and inspect `kube-system` pods (`kube-apiserver-*`, `kube-controller-manager-*`) and their live logs directly in the GUI.
+Open `http://<VM-IP>:8081`, paste the short-lived viewer token printed by `install-headlamp.sh`, and inspect `kube-system` pods (`kube-apiserver-*`, `kube-controller-manager-*`) and their live logs directly in the GUI.
 
 > **Control-Plane Logs, Cluster & RBAC Verification Screenshots:**
 >
