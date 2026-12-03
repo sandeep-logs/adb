@@ -1,4 +1,4 @@
-# ADB Safegate — DevOps Technical Assignment
+# Single-Node Kubernetes Cluster with GUI, CI/CD & Security
 
 Single-node Linux Kubernetes cluster (`kubeadm`), least-privilege Kubernetes GUI (**Headlamp**), security-hardened Python container, and automated CI/CD pipeline (GitHub Actions + Trivy + GHCR).
 
