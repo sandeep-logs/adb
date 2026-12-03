@@ -8,7 +8,7 @@ Single-node Linux Kubernetes cluster (`kubeadm`), least-privilege Kubernetes GUI
 
 ```text
 .
-├── .github/workflows/ci.yml   # Unit tests, Hadolint, kubeconform, Trivy CVE scan, GHCR push
+├── .github/workflows/containers.yml  # Unit tests, Hadolint, kubeconform, Trivy CVE scan, GHCR push
 ├── app/
 │   ├── Dockerfile             # Multi-stage, non-root (UID 10001), read-only FS compatible
 │   ├── app.py                 # Stdlib HTTP server (/ and /healthz) with graceful SIGTERM
@@ -77,11 +77,19 @@ kubectl port-forward -n kube-system svc/headlamp 8081:80 --address 0.0.0.0
 
 Open `http://<VM-IP>:8081` (or `http://127.0.0.1:8081`), paste the short-lived viewer token printed by `install-headlamp.sh`, and inspect `kube-system` pods (`kube-apiserver-*`, `kube-controller-manager-*`) and their live logs directly in the GUI.
 
-> **Control-Plane Logs & Cluster Screenshots:**
+> **Control-Plane Logs, Cluster & RBAC Verification Screenshots:**
 >
 > ![Headlamp Cluster Pods](docs/screenshots/headlamp-pods.png)
 >
 > ![Headlamp Control-Plane Logs](docs/screenshots/headlamp-control-plane-logs.png)
+>
+> ![Headlamp Deployments](docs/screenshots/headlamp-deployments.png)
+>
+> ![Headlamp DaemonSets](docs/screenshots/headlamp-daemonsets.png)
+>
+> ![Headlamp Read-Only RBAC (ConfigMap Edit Forbidden)](docs/screenshots/headlamp-rbac-readonly-configmap.png)
+>
+> ![Headlamp Least-Privilege RBAC (Secrets Denied)](docs/screenshots/headlamp-rbac-secrets-denied.png)
 
 ### 4. Deploy the Hardened Python "Hello World" Application
 
