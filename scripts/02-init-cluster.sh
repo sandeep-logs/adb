@@ -21,7 +21,7 @@ echo "[3/4] Removing control-plane NoSchedule taint for single-node scheduling..
 kubectl taint nodes --all node-role.kubernetes.io/control-plane- || true
 
 echo "[4/4] Installing Flannel CNI..."
-kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml
+kubectl apply -f https://github.com/flannel-io/flannel/releases/download/v0.28.11/kube-flannel.yml
 
 echo "Waiting for node to report Ready..."
 kubectl wait --for=condition=Ready node --all --timeout=300s
